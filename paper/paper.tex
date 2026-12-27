@@ -1,0 +1,735 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,top=0.96in,bottom=1.00in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{25,70,104}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdfauthor={Anonymous}, pdftitle={Exponentially Small Revenue Loss in Correlation-Robust Auctions}}
+\newcommand{\paperauthor}{Anonymous}
+\title{Exponentially Small Revenue Loss in Correlation-Robust Auctions}
+\author{\paperauthor}
+\date{}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vbar}{\overline v}
+\newcommand{\opt}{\operatorname{Opt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.85}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A seller knows the common marginal distribution of \(N\) bidders' values in
+\([0,1]\). Arbitrary dependence makes the marginal mean \(\mu\) a ceiling on
+guaranteed revenue. We construct one truthful auction that, for every
+marginal and every coupling, earns at least
+\(\mu-\eps_N(1-\mu)\), where
+\(\eps_N=e^{1+H_{N-1}-N}/(N-1)\). A priority lottery among high bidders
+collects a lower order statistic. A leader can displace its winner by
+clearing a random markup over the second bid. Spreading this markup on a
+logarithmic scale recovers the leader's contribution to the mean up to an
+exponentially small shortfall. Independent equal-revenue values force a
+loss coefficient of at least \(e^{-N}/(1-(N+1)e^{-N})\), even for a
+mechanism tailored to the marginal. Thus the least loss is
+\(e^{-N+O(1)}\), whereas the least loss among auctions that allocate only
+to highest bidders is exactly \(1/(N-1)\). With two bidders the least loss
+is one. For three or more, the optimal auction and the leading constant
+remain open.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a seller who can estimate how often an individual bidder values
+an object above a given price, but cannot estimate how often two bidders
+do so together. Even with many bidders the seller must allow for the
+possibility that everyone has the same value. On that joint law the
+entire surplus is the value of one draw. Its expectation, the marginal
+mean \(\mu\), is therefore the most that a seller can hope to guarantee.
+The question for a finite market is how quickly the seller can approach
+this ceiling as bidders arrive.
+
+A second-price auction illustrates the obstacle. Suppose one bidder
+values the object at one and everyone else at \(y<1\). Randomizing the
+identity of the leader gives every bidder the same marginal. The sale
+price is \(y\), and the mean is \(y+(1-y)/N\). The missing revenue is
+precisely the leader's share of the mean above \(y\). A seller can demand
+a markup to collect some of it, but a leader who falls just short must
+then face a real chance of losing. How can the seller create that chance
+and still collect revenue on profiles where all the bids are close?
+
+Our auction sometimes lets another high bidder win. To enter a lottery
+among the top \(m-1\), a bidder must clear the \(m\)-th highest bid.
+Varying \(m\) collects a different order statistic in each branch.
+Together these prices cover the entire sample mean except for one term,
+the gap between the highest and second-highest bids divided by \(N\).
+In the same branches, the leader can earn priority over the lottery by
+clearing a markup on the second bid. When the lottery already favored
+the leader, the seller cannot charge for that privilege. The markup
+distribution accounts for exactly how often this happens at each rank.
+The resulting revenue recovers the missing gap down to a fraction
+\(e^{-(N-1-H_{N-1})}\) of the room above the second bid.
+
+At ten bidders the best uniform loss coefficient for a standard auction
+is \(1/9\). The priority auction brings it below \(0.000233\).
+Multiplying either coefficient by \(1-\mu\) gives the corresponding
+shortfall the seller must budget for. This normalization matters when
+values concentrate near one and even an additive error of \(1/N\) would
+exceed the expected distance of a value from one.
+
+\paragraph{Related work.}
+He and Li \cite{heli} established large-market optimality of the
+second-price auction without reserve. For a common marginal with
+positive density on \([0,1]\), their working paper also compares the
+fastest rate within the class of standard mechanisms (Appendix~C,
+Proposition~4). Bei, Gravin, Lu and Tang \cite[Theorem~3.2]{bei}
+exhibit a descending sequence of posted prices that extracts the full
+marginal mean when the common support has at most \(N\) points. The
+uniform bound sought here must also cover continuous distributions and
+arbitrarily large finite supports.
+
+Zhang \cite[Theorem~1]{zhang} solves the two-bidder maxmin problem under
+robust regularity. With upper endpoint one and density \(f\) below it,
+the conditions are that \(s^2 f(s)\) be nondecreasing and that the atom
+at one have mass at least \(\int_0^1 s^2 f(s)\,ds\). A second-price
+auction with a uniform reserve then maximizes guaranteed revenue among
+all dominant-strategy mechanisms, with guarantee \(\E[V^2]\).
+For \(N\ge3\), Zhang's Theorem~2 establishes optimality \emph{within the
+standard class} of a second-price auction with a
+\(\mathrm{Beta}(1/(N-1),1)\) reserve under the paper's \(N\)-bidder
+robust regularity conditions~(I).\footnote{In the unit normalization, put
+\(p=N/(N-1)\). Zhang's conditions~(I) require
+\((N-1)s^{p+1} f(s)\ge\int_0^s t^p f(t)\,dt\) for \(0<s<1\) and
+\((N-1)\Prob(V=1)\ge\int_0^1 t^p f(t)\,dt\).}
+Remark~5 gives an additive
+\(O(1/N)\) bound on the shortfall from \(\mu\) of that auction for general
+marginals, and its footnote~27 attributes the standard-class rate
+comparison to He and Li. Below we determine the exact uniform
+coefficient multiplying \(1-\mu\) for standard mechanisms.
+
+Zhang leaves the unrestricted maxmin mechanism for a general number
+of bidders open \cite[p.~24]{zhang}. Bachrach and Talgam-Cohen
+\cite[Open Question~1, p.~29]{btc} ask the analogous question for
+\(N\ge3\) when the bids are i.i.d.\ and only a mean and an upper bound
+are known. They solve that model for two bidders and optimize the reserve
+distribution within second-price auctions for more bidders. The
+dependence uncertainty in our problem allows a pointwise construction.
+It determines the exponent of the optimal loss while leaving a constant
+factor and the optimizing mechanism undetermined.
+
+\section{Model and results}\label{sec:model}
+
+There is one indivisible object and \(N\ge2\) bidders with private
+values \(v_i\in[0,1]\) and quasilinear utilities. The seller has value
+zero for retaining the object. A direct mechanism consists of measurable
+allocations \(q_i(v)\ge0\) with \(\sum_i q_i(v)\le1\), and payments
+\(t_i(v)\) from bidders to the seller. These are expectations over the
+mechanism's random choices. Dominant-strategy incentive compatibility
+(DSIC) and ex-post individual rationality (IR) require, for every
+\(i,v\) and report \(s\),
+\begin{align*}
+ v_iq_i(v)-t_i(v)&\ge v_i q_i(s,v_{-i})-t_i(s,v_{-i}),\\
+ v_iq_i(v)-t_i(v)&\ge0 .
+\end{align*}
+The lower bounds allow incentives in expectation over these choices and
+allow subsidies. The proposed mechanism satisfies both inequalities for
+each realization and charges only its winner.
+
+Write \(R_M(v)=\sum_i t_i(v)\). For a Borel probability law \(F\) on
+\([0,1]\), let \(\Pi_N(F)\) consist of all joint laws on \([0,1]^N\)
+with each marginal equal to \(F\). They need not be exchangeable.
+The guarantee of \(M\) at \(F\) is
+\(G_M(F)=\inf_{\pi\in\Pi_N(F)}\E_\pi R_M(v)\).
+Write \(\mu_F=\E_F[V]\). A mechanism has loss \(\eps\ge0\) if
+\begin{equation}
+ G_M(F)\ge\mu_F-\eps(1-\mu_F)\qquad\text{for every }F.
+ \label{eq:def}
+\end{equation}
+Define \(\eps_N^*\) as the infimum of the losses over all DSIC, ex-post
+IR mechanisms for \(N\) bidders. Here \(1-\mu_F=\E_F[1-V]\). If \(F\) is a point mass at one the condition
+requires revenue one. The definition avoids a ratio with zero denominator.
+IR gives \(R_M(v)\le\sum_i v_i q_i(v)\), so on the coupling
+\(v_1=\cdots=v_N=V\) expected revenue is at most \(\mu_F\).
+Knowledge of \(F\) cannot raise this ceiling.
+
+\begin{theorem}\label{thm:rate}
+For every \(N\ge2\), writing \(H_k=\sum_{j=1}^k 1/j\),
+\begin{equation}
+ L_N:=\frac{e^{-N}}{1-(N+1)e^{-N}}
+ \ \le\ \eps_N^*\ \le\
+ \frac{e^{1+H_{N-1}}}{N-1}e^{-N}=:\eps_N .
+ \label{eq:bounds}
+\end{equation}
+One mechanism \(M_N\) achieves the right side for every \(F\). The left
+side holds even for a mechanism chosen after seeing the hard marginal.
+More precisely,
+\begin{equation}
+ N-2\ \le\ N-1-\bigl(H_{N-1}-\log(N-1)\bigr)
+ \ \le\ \log(1/\eps_N^*)\ <\ N .
+ \label{eq:log}
+\end{equation}
+For \(N=2\), \(\eps_2^*=1\). For every \(N\ge2\) the smallest loss
+among standard mechanisms is \(1/(N-1)\), attained by the second-price
+auction without reserve. A standard mechanism has \(q_i(v)=0\) whenever
+\(v_i<\max_j v_j\).
+\end{theorem}
+
+\begin{lemma}[Reduction to profiles]\label{lem:profile}
+Put \(\vbar=N^{-1}\sum_i v_i\). A sufficient condition for loss \(\eps\) is
+\begin{equation}
+ R_M(v)\ge \vbar-\eps(1-\vbar)\qquad\text{for every }v .
+ \label{eq:profile}
+\end{equation}
+Conversely, any single mechanism of loss \(\eps\) can be symmetrized
+to satisfy \eqref{eq:profile}, preserving DSIC, IR and standardness if imposed.
+\end{lemma}
+\begin{proof}
+Every admissible coupling has \(\E_\pi\vbar=\mu_F\), giving sufficiency.
+For the converse, permute names uniformly before applying the mechanism
+and undo the permutation for assignments and transfers. Each relabeling
+preserves the stated properties, as does their mixture. At a fixed
+profile \(v\), a uniform permutation of its entries is a joint law with
+common marginal \(N^{-1}\sum_i\delta_{v_i}\). Applying the loss guarantee
+to this law gives \eqref{eq:profile} for the symmetrized revenue.
+\end{proof}
+\section{A priority lottery with a lead markup}\label{sec:rule}
+
+Rank bids in descending order, breaking ties by smaller bidder index,
+and denote their values by \(v_{(1)},\ldots,v_{(N)}\). The priority order
+used to allocate in a lottery is a separate random permutation. This
+distinction matters when \(F\) has atoms.
+
+\paragraph{The rule.}
+Draw \(U\) uniformly on \((0,1]\) and an independent uniform priority
+order, both independently of bids. Put \(I_2=(0,2/N]\) and
+\(I_m=((m-1)/N,m/N]\) for \(3\le m\le N\). Let \(m\) satisfy
+\(U\in I_m\).
+\begin{enumerate}
+\item On \(I_2\), run a second-price auction without reserve.
+\item On \(I_m\) with \(m\ge3\), give the object to the best-priority
+bidder among the \(m-1\) highest bidders, subject to one override.
+Give it to the top-ranked bidder whenever
+\begin{equation}
+ v_{(1)}-v_{(2)}\ \ge\ \zeta(U)(1-v_{(2)}).
+ \label{eq:lead}
+\end{equation}
+\item Charge the winner the infimum of the bids at which she would win,
+holding the other bids and both random choices fixed. Charge everyone
+else zero.
+\end{enumerate}
+The constants and every piece of the markup are
+\begin{gather}
+ c_m=1-\frac{1}{m-1},\qquad
+ \Lambda_N=\sum_{m=3}^N c_m=N-1-H_{N-1},\qquad a_N=e^{-\Lambda_N},
+ \label{eq:lambda}\\
+ \zeta(u)=\exp\!\left\{-\sum_{k=m+1}^{N}c_k-c_m(m-Nu)\right\}
+ \qquad (u\in I_m,\ m\ge3). \label{eq:zeta}
+\end{gather}
+For \(N=2\) the sum is empty, \(a_2=1\) and only the second-price branch
+is used. For \(N\ge3\) the pieces match at \(m/N\) and increase from
+the right limit \(a_N\) at \(2/N\) to \(1\) at \(u=1\). In the interior
+of \(I_m\), \(\zeta'(u)=Nc_m\zeta(u)\).
+
+\paragraph{Why use these markups?}
+A leader who would lose the priority lottery must clear the override
+price to win. This happens for a fraction \(c_m\) of the priority
+orders. Take a small interval of markup factors near \(z\). If the
+leader can clear it, the corresponding increment to expected payments
+above the lottery's price floor is at least
+\((1-v_{(2)})\,c_m z\,du\).
+To recover \(1/N\) of every additional unit of the leader's gap, choose
+\(c_m z\,du=dz/N\). This makes \(d\log z=Nc_m\,du\), so the markup
+is log-uniform conditional on the branch. Pooling the branches with their effective
+weights \(c_m\) gives constant mass per unit of log markup. The branch
+has probability \(1/N\), so it covers exactly \(c_m\) units of log
+markup. Their sum is \(\Lambda_N\). Anchoring the largest possible
+markup at one leaves only the bottom interval of relative leads,
+of length \(a_N\), uncovered.
+
+\paragraph{Three bidders.}
+With probability \(2/3\) the seller takes the second bid. In the other
+third, the two highest bidders each have a half chance before the
+override, and \(\zeta(u)=e^{-3(1-u)/2}\). For bids
+\((0.8,0.7,0.6)\) the relative lead is \(1/3<e^{-1/2}\), so the
+second bidder wins with unconditional probability \(1/6\).
+On \((1,y,y)\), the top bidder
+wins for every draw. When she would have lost the lottery, her price
+is \(y+\zeta(u)(1-y)\). In all other cases it is \(y\). A runner-up's credible
+chance of winning changes the price even on a profile where the
+runner-up never receives the object.
+
+\subsection{Incentives and payments}\label{sec:incentives}
+
+\begin{proposition}\label{prop:dsic}
+For each realization of the random choices \(M_N\) allocates exactly
+one object, is DSIC and is ex-post IR.
+\end{proposition}
+\begin{proof}
+Fix bidder \(i\), her opponents' bids and the random choices.
+Let \(w_1\ge\cdots\ge w_{N-1}\) be the ranked values of the opponents.
+As \(i\)'s bid \(s\) increases, her rank can only improve. Thus the sets
+\(T\) of bids putting her first and \(B\) of bids putting her among
+the top \(m-1\) are upward closed. If \(m=2\) the winning set is \(T\).
+Suppose \(m\ge3\), and abbreviate \(\zeta(U)=z\).
+The other members of the lottery pool whenever \(i\) belongs to it are
+the first \(m-2\) opponents. Let \(P\) mean that \(i\) has priority over
+all of them. Its truth is independent of \(s\).
+
+On \(T\), bidder \(i\) wins if \(P\) holds or
+\(s\ge\theta:=w_1+z(1-w_1)\). Outside \(T\), the top two values are
+\(w_1\) and \(b=\max(s,w_2)\). The override fails precisely when
+\((1-z)b>w_1-z\). As long as \(s\) stays outside \(T\), increasing
+\(s\) preserves this inequality, including when \(z=1\). Outside \(T\)
+bidder \(i\) wins exactly when the override fails, \(s\in B\), and \(P\)
+holds. If \(P\) fails, her winning set is \(T\cap[\theta,1]\), which is
+upward closed. If \(P\) holds, a winning bid below first rank remains
+winning as it rises, and every bid reaching first rank wins. This proves
+monotonicity also at tied bids.
+
+The rule names one winner. A bidder with an empty winning set always
+pays zero. For a nonempty winning set its infimum \(p\) depends only on opponents and the
+random choices. All bids above \(p\) win and all below it lose. A true
+value above \(p\) prefers winning at \(p\), and one below prefers losing
+at zero. A type equal to \(p\) gets zero either way, whether or not the
+endpoint wins. Truth is a dominant strategy, and truthful utility is
+nonnegative.
+\end{proof}
+
+\subsection{Revenue on every profile}\label{sec:revenue}
+
+\begin{proposition}\label{prop:revenue}
+At every profile \(v\), the revenue averaged over the coins of \(M_N\)
+satisfies
+\begin{equation}
+ R_{M_N}(v)\ \ge\ \vbar-\frac{a_N}{N}(1-v_{(2)})
+ \ \ge\ \vbar-\frac{a_N}{N-1}(1-\vbar).
+ \label{eq:rev}
+\end{equation}
+Its least loss is exactly \(a_N/(N-1)=\eps_N\).
+\end{proposition}
+\begin{proof}
+Write \(\rho(u)\) for the expected threshold payment over priorities at
+fixed \(u\). On \(I_2\), \(\rho(u)=v_{(2)}\). On \(I_m,\ m\ge3\), every
+winner must be among the top \(m-1\). Holding a winner's opponents fixed,
+a bid below \(w_{m-1}\) excludes her from that pool, so her threshold
+is at least \(w_{m-1}=v_{(m)}\). This floor holds even when the override
+changes the winner.
+
+Let \(L\) be the event \eqref{eq:lead}. On \(L\) the top bidder wins,
+and \(P\) from Proposition~\ref{prop:dsic} fails for her with probability
+\(c_m\). In those orders her threshold is at least
+\(v_{(2)}+\zeta(u)(1-v_{(2)})\). In the other orders the floor still
+applies. Since \(v_{(2)}\ge v_{(m)}\), in either lead regime we have
+\[
+ \rho(u)\ \ge\ v_{(m)}+
+ c_m\,\zeta(u)(1-v_{(2)})\,\ind_L .
+\]
+The rank floors alone therefore contribute at least
+\[
+ B(v)=\frac{2v_{(2)}+\sum_{m=3}^N v_{(m)}}{N}
+     =\vbar-\frac{d}{N},\qquad d=v_{(1)}-v_{(2)} .
+\]
+
+For \(v_{(2)}<1\) put \(\delta=d/(1-v_{(2)})\in[0,1]\).
+The override occurs when \(\zeta(u)\le\delta\). With \(x_+=\max(x,0)\),
+integration branch by branch gives
+\begin{equation}
+ \int_{2/N}^1 c_{m(u)}\,\zeta(u)\,\ind_{\{\zeta(u)\le\delta\}}\,du
+   =\frac{(\delta-a_N)_+}{N}.
+ \label{eq:integral}
+\end{equation}
+Indeed the integrand on the included pieces is \(\zeta'(u)/N\).
+If \(\delta>a_N\) the integration in markup space is from \(a_N\) to
+\(\delta\). For \(\delta\le a_N\) the integral is zero. For \(N=2\) both sides vanish.
+Adding \((1-v_{(2)})\) times \eqref{eq:integral} to \(B(v)\) gives
+\(R_{M_N}(v)\ge\vbar-\min\{d,a_N(1-v_{(2)})\}/N\).
+If \(v_{(2)}=1\) then \(d=0\) and the floors already sum to \(\vbar\).
+Finally,
+\(\sum_i(1-v_i)\ge(N-1)(1-v_{(2)})\). This proves \eqref{eq:rev}.
+For every \(\pi\in\Pi_N(F)\), taking expectations gives
+\(\E_\pi R_{M_N}\ge\mu_F-\eps_N(1-\mu_F)\).
+
+To see equality in the loss coefficient, take one leader at one and
+\(N-1\) bids equal to \(y\in[0,1)\). Every lottery branch overrides.
+When the leader has priority, bidding just above \(y\) suffices to win,
+so her threshold is \(y\). Without priority it is exactly
+\(y+\zeta(u)(1-y)\). The second-price payment is \(y\).
+Using \eqref{eq:integral} at \(\delta=1\),
+\[
+ R_{M_N}(1,y,\ldots,y)=y+\frac{1-y}{N}(1-a_N).
+\]
+The mean here is \(y+(1-y)/N\). Choose the leader uniformly to give each
+coordinate the same marginal. On this coupling the ratio of the expected
+shortfall to \(1-\mu_F\) is \(a_N/(N-1)\).
+\end{proof}
+\section{A marginal that forces loss}\label{sec:lower}
+
+For \(0<x<1\), let \(W\) be uniform on \((0,1]\) and
+\(V=\min(1,x/W)\). Write \(F_x\) for its law. Its inclusive tail,
+density on \((x,1)\), top atom, and mean are
+\begin{align}
+ S_x(s)&=\Prob(V\ge s)=\min(1,x/s)\quad(0<s\le1),&
+ f_x(s)&=x/s^2\quad(x<s<1),\nonumber\\
+ \Prob(V=1)&=x,&
+ \mu_x&=\int_0^1 S_x(s)\,ds=x\bigl(1+\log(1/x)\bigr).
+ \label{eq:er}
+\end{align}
+Each posted price in \([x,1]\) has the same one-bidder revenue \(x\).
+Independence is an admissible choice for nature, even though the seller
+must also protect against all other couplings.
+
+\begin{proposition}\label{prop:er}
+Under \(F_x^{\otimes N}\), every DSIC, ex-post IR mechanism has expected
+revenue at most \(1-(1-x)^N\). For each \(x\in(0,1)\),
+\begin{equation}
+ \eps_N^*\ge \Phi_N(x):=
+ \frac{\mu_x-1+(1-x)^N}{1-\mu_x}.
+ \label{eq:phi}
+\end{equation}
+The same obstruction applies if the seller designs the mechanism
+specifically for \(F_x\).
+\end{proposition}
+
+\begin{proof}
+Fix a bidder and her opponents' reports, suppressing their indices.
+Write \(q(s)\) for her allocation probability and \(u(s)=s q(s)-t(s)\)
+for truthful utility. For \(b>a\), applying DSIC to these two types in
+both directions yields
+\[
+ (b-a)q(a)\le u(b)-u(a)\le(b-a)q(b).
+\]
+In particular \(q\) is nondecreasing. Sum along partitions of \([0,v]\).
+The lower and upper sums converge to the same integral because \(q\) is
+bounded and monotone. Thus \(u(v)=u(0)+\int_0^v q(s)\,ds\) even when
+\(q\) jumps at an atom. IR gives \(u(0)\ge0\), hence
+\begin{equation}
+ t(v)\le v q(v)-\int_0^v q(s)\,ds .
+ \label{eq:envelope}
+\end{equation}
+This is the single-parameter payment identity underlying Myerson's
+virtual-surplus calculation \cite[Lemmas~2--3]{myerson}. We calculate the
+atom's contribution explicitly.
+
+Conditional on the opponents, independence leaves the law of \(V\)
+equal to \(F_x\). The value of the allocation and the rent integral in
+\eqref{eq:envelope} have expectations
+\begin{align*}
+ \E[Vq(V)] &=\int_x^1 s q(s)\frac{x}{s^2}\,ds+xq(1),\\
+ \E\!\left[\int_0^V q(s)\,ds\right]
+   &=\int_0^1 q(s)\Prob(V\ge s)\,ds
+     =\int_0^x q(s)\,ds+\int_x^1 q(s)\frac{x}{s}\,ds .
+\end{align*}
+The second line uses Tonelli's theorem for the nonnegative integrand.
+Since \(s f_x(s)=S_x(s)\), the integrals over \((x,1)\) cancel.
+The continuous part has zero virtual surplus. Subtraction leaves at most
+\(xq(1)-\int_0^x q(s)\,ds\le xq(1)\). Restoring the opponents' reports,
+\(xq_i(1,v_{-i})=\E[q_i(v)\ind_{\{v_i=1\}}\mid v_{-i}]\).
+Averaging over opponents and summing gives
+\[
+ \E R_M\le \E\sum_i q_i(v)\ind_{\{v_i=1\}}
+ \le\Prob(\max_i v_i=1)=1-(1-x)^N\le Nx .
+\]
+For the second inequality use feasibility on the event of a top atom
+and zero contribution off the event. Payments are bounded above by IR,
+so a negative infinite expected payment also satisfies the bound.
+Offering the object at price one attains the first probability on
+this product law.
+
+The robust guarantee is at most revenue under the product law.
+Since \(\mu_x<1\), rearranging
+\(\mu_x-\eps(1-\mu_x)\le1-(1-x)^N\) proves \eqref{eq:phi}.
+The argument fixes \(F_x\) before considering any allocation rule.
+\end{proof}
+
+At \(x=e^{-N}\), the mean is \((N+1)e^{-N}\), while the bound \(Nx\)
+on revenue leaves a shortfall of at least \(e^{-N}\). Dividing by
+\(1-(N+1)e^{-N}\in(0,1)\) gives \(L_N>e^{-N}\). Thus the very
+same marginal forces the stated closed-form bound on all mechanisms.
+The expression \(\sup_{0<x<1}\Phi_N(x)\) can improve the numerical
+bound at small \(N\).
+
+To make the quantifiers explicit, let
+\(\opt_N(F)=\sup_M G_M(F)\) with the supremum taken separately for each
+\(F\). Propositions~\ref{prop:revenue} and~\ref{prop:er} imply
+\[
+ \sup_{0<x<1}\Phi_N(x)\ \le\
+ \sup_{F:\,\mu_F<1}\frac{\mu_F-\opt_N(F)}{1-\mu_F}
+ \ \le\ \eps_N^*\ \le\ \eps_N .
+\]
+The middle inequality follows because choosing a mechanism separately
+for each marginal can only improve its guarantee there.
+
+\section{Two bidders and the cost of selling only to a highest bidder}
+\label{sec:exact}
+
+\paragraph{Two bidders.}
+Here \(M_2\) is the ordinary second-price auction and \(\eps_2=1\).
+Taking \(x=1-h\) in \eqref{eq:phi} gives
+\(\mu_x=1-h^2/2+O(h^3)\). The numerator
+\(\mu_x-1+h^2=h^2/2+O(h^3)\) and denominator
+\(1-\mu_x=h^2/2+O(h^3)\) have the same leading term. Consequently
+\(\Phi_2(x)\to1\) as \(x\uparrow1\), proving \(\eps_2^*=1\), also for
+the worst normalized gap with marginal-specific design. The
+difficult marginals here concentrate near the upper endpoint.
+Appendix~\ref{app:two} gives a direct incentive argument in the same
+region. Loss optimality of the unreserved auction concerns a coefficient
+uniform over \(F\). Zhang's uniform-reserve theorem optimizes the
+level of guaranteed revenue for a given regular \(F\).
+
+\paragraph{Standard mechanisms.}
+The second-price auction collects \(v_{(2)}\).
+The inequality \(\sum_i v_i\le1+(N-1)v_{(2)}\) rearranges to
+\(v_{(2)}\ge\vbar-(1-\vbar)/(N-1)\), proving the upper bound.
+For the reverse inequality let a standard mechanism have loss \(\eps\).
+By Lemma~\ref{lem:profile}, we may assume \eqref{eq:profile}.
+Take \(0<y<1\), keep \(N-1\) bids fixed at \(y\), and write \(g(s)\)
+for the remaining bidder's allocation when she bids \(s\). On \(s>y\)
+only she can receive the good. The other bidders pay at most zero by
+IR. By \eqref{eq:envelope},
+\[
+ R_M(s,y,\ldots,y)\le s g(s)-\int_0^s g(b)\,db.
+\]
+As \(g\) is nondecreasing, \(g_+=\lim_{s\downarrow y}g(s)\) exists.
+For \(s\downarrow y\), the pointwise lower bound on revenue and the
+upper bound \(s g(s)\) give
+\(y g_+\ge y-\eps(1-y)\). The seller thus needs a high allocation
+probability even for a bidder who barely leads the others. The rent
+this gives a bidder with value one bounds the revenue by
+\[
+ R_M(1,y,\ldots,y)\le1-(1-y)g_+
+ \le y+\eps(1-y)^2/y .
+\]
+At this last profile the pointwise revenue guarantee is at least
+\(y+(1-y)/N-\eps(N-1)(1-y)/N\). Combining the bounds and dividing by
+\(1-y\) gives
+\(\eps\,[N-1+N(1-y)/y]\ge1\). Letting \(y\uparrow1\) proves the
+claimed lower bound \(1/(N-1)\). The priority lottery avoids this
+constraint by letting another bidder receive the good when the lead
+is small.
+
+\paragraph{The rate and the open constant.}
+Taking logarithms of \eqref{eq:bounds} yields \eqref{eq:log}, since
+\(H_k-\log k\) decreases from one to Euler's constant \(\gamma\).
+This completes Theorem~\ref{thm:rate}. In particular
+\(\log(1/\eps_N^*)=N-O(1)\). The finite-\(N\) ratio of the two
+closed-form bounds is
+\begin{equation}
+ \frac{\eps_N}{L_N}
+ =\frac{e^{1+H_{N-1}}}{N-1}\bigl(1-(N+1)e^{-N}\bigr)
+ \ \longrightarrow\ e^{1+\gamma}\simeq 4.84146 .
+ \label{eq:gap}
+\end{equation}
+Does \(e^N\eps_N^*\) converge, and if so to which number in
+\([1,e^{1+\gamma}]\)? All that the bounds imply for its limits is
+\(1\le\liminf e^N\eps_N^*\le\limsup e^N\eps_N^*\le e^{1+\gamma}\).
+Which mechanism minimizes distribution-free loss for \(N\ge3\)?
+The exact worst profile of \(M_N\) shows that improving its coefficient
+requires changing the auction. Identifying the unrestricted maxmin
+auction for a specified general \(F\) is a further open problem, as
+Zhang notes \cite[p.~24]{zhang}. The corresponding question for the
+i.i.d.\ moment model is posed in \cite[p.~29]{btc}.
+
+\paragraph{Disclosure.}
+The proof was written and checked by AI agents. No person has reviewed it.
+\appendix
+\section{A direct two-bidder lower bound}\label{app:two}
+
+There is also a proof of \(\eps_2^*\ge1\) using only profiles near
+\((1,1)\). After Lemma~\ref{lem:profile} write \(a(s\mid y)\) for either
+bidder's allocation with own bid \(s\) and opposing bid \(y\).
+For \(s,y\in[1-D,1]\), \(0<D<1\), the pointwise guarantee and IR imply
+\[
+ a(s\mid y)+a(y\mid s)\ge R_M(s,y)\ge1-(1+\eps)D.
+\]
+At \((1,y)\), \eqref{eq:envelope} for the first bidder, IR for the second,
+and feasibility give \(R_M(1,y)\le1-\int_0^1 a(s\mid y)\,ds\).
+The pointwise lower bound there is \(1-(1+\eps)(1-y)/2\), hence
+\(\int_0^1 a(s\mid y)\,ds\le(1+\eps)(1-y)/2\).
+Integrate in \(y\) from \(1-D\) to one. The integral of \(a(s\mid y)\)
+over the square \([1-D,1]^2\) is at most \((1+\eps)D^2/4\). By the
+symmetry of the square it is half the integral of
+\(a(s\mid y)+a(y\mid s)\), hence at least
+\(D^2[1-(1+\eps)D]/2\). Dividing by \(D^2\) and sending \(D\) to zero
+gives \(\eps\ge1\).
+
+\section{Numerical reproduction}\label{app:checks}
+
+We reran the Python programs in the supplement using NumPy 2.4.4 and SciPy 1.17.1. Its allocation code specifies only the winner. The verifier
+reconstructs her payment by 60 bisection steps in her own bid, keeping
+opponents, \(U\) and priority fixed. This tests the transfer implied by
+the allocation without inserting the revenue formula into the auction.
+
+\paragraph{Incentives and revenue.}
+With seed 20261215 the verifier generates 60 profiles and 12 draws per
+profile for each \(N=3,4,5,6\). It tests monotonicity and truthful utility
+on a bid grid of step \(1/40\), augmented by the true bid and values at
+and near opponents' bids. Among 12,960 bidder--profile--draw cases
+there was one winner per draw, no negative truthful utility and maximum
+sampled misreport gain zero. For revenue it integrates over \(U\) with a
+24-node Gauss--Legendre rule on intervals split at rank-branch endpoints
+and at the observed lead switch. It enumerates the possible favorites
+in the priority pool. Comparison with all \(N!\) orders on twelve
+profiles apiece at \(N=3,4\) gave maximum differences of
+\(5.6\times10^{-17}\) and \(4.4\times10^{-16}\).
+Table~\ref{tab:verification} reports the revenue checks, including
+profiles with ties, one leader over equal bids, and leads near \(a_N\).
+
+\begin{table}[htbp]
+\centering
+\caption{Revenue from reconstructed thresholds. Slack is computed
+revenue minus \(\vbar-\eps_N(1-\vbar)\). The last column gives the
+largest absolute error in the loss ratio for \((1,y,\ldots,y)\),
+\(y\in\{0,0.3,0.9,0.999\}\).}\label{tab:verification}
+\begin{tabular}{rrrrr}
+\toprule
+\(N\)& Profiles & Minimum slack & Largest loss ratio & Flat-profile error\\
+\midrule
+3 & 400 & \(-3.331\times10^{-16}\) & 0.3032653 & \(5.2\times10^{-13}\)\\
+4 & 300 & \(-6.661\times10^{-16}\) & 0.1038011 & \(3.1\times10^{-13}\)\\
+5 & 200 & \(-4.441\times10^{-16}\) & 0.03677412 & \(1.9\times10^{-13}\)\\
+6 & 120 & \(-4.441\times10^{-16}\) & 0.01321894 & \(2.5\times10^{-13}\)\\
+8 &  60 & \(-4.441\times10^{-16}\) & 0.001741422 & \(2.8\times10^{-13}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a control, replacing \(M_N\) by the second-price auction on
+\((1,0.5,\ldots,0.5)\) gave slacks \(-0.06558,-0.08529,-0.06174\)
+at \(N=3,5,8\). The same test therefore rejects the standard auction at the proposed coefficient.
+
+\paragraph{Quadrature error.}
+The independent referee's numerical checks of \(M_N\) carried
+quadrature error of order \(10^{-4}\) that shrank as the grid was
+refined. The minimum slack in Table~\ref{tab:verification} measures
+a different quantity. Integration can err on a profile with positive
+slack and still pass every revenue test. The pointwise proof in
+Proposition~\ref{prop:revenue} establishes the theorem.
+
+A separate, reproducible grid refinement illustrates the size of the
+effect. Take three bids \((y+(1-y)\delta,y,y)\), with \(y=0.2\) and
+\(\delta=e^{-1/3}\). In the lottery branch, a winner always pays \(y\)
+unless the override fires and the leader lacks priority. In that case
+the price rises by \(\zeta(u)(1-y)\). Indeed a favored leader can bid
+arbitrarily close to \(y\) from above, and a winning runner-up at \(y\)
+has threshold exactly \(y\). The exact revenue from \eqref{eq:integral}
+is therefore \(y+(1-y)(\delta-e^{-1/2})/3=0.229333506896\) to twelve
+places. Table~\ref{tab:quad} uses equally spaced midpoint panels on
+\((2/3,1]\), enumerates all six priorities and bisects thresholds.
+The lead switch falls inside a panel. Halving the panel width roughly
+halves the absolute error in this example.
+
+\begin{table}[htbp]
+\centering
+\caption{Midpoint integration without splitting at the lead switch.
+The signed error is computed revenue minus exact revenue.}\label{tab:quad}
+\begin{tabular}{rrr}
+\toprule
+Panels & Computed revenue & Signed error\\
+\midrule
+128 & 0.229582445729 & \(+2.489388\times10^{-4}\)\\
+256 & 0.229209144942 & \(-1.243620\times10^{-4}\)\\
+512 & 0.229395714751 & \(+6.220786\times10^{-5}\)\\
+1024 & 0.229302409687 & \(-3.109721\times10^{-5}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The equal-revenue calculation.}
+On geometric grids with positive values \(xr^k\) ending at one, choose
+tail probabilities \(r^{-k}\) and append type zero. The program
+maximizes expected revenue over grid DSIC, ex-post IR mechanisms under
+the product law. All seven optima in Table~\ref{tab:er} agree with
+\(1-(1-x)^N\) to eight decimal places. With all mass at one, the
+same solver returns one at \(N=3\), exceeding the equal-revenue
+comparison \(0.14204836\) at \(x=e^{-3}\).
+
+\begin{table}[htbp]
+\centering
+\caption{Equal-revenue product law. Grid size includes zero.}\label{tab:er}
+\begin{tabular}{rrrrr}
+\toprule
+\(N\) & \(x\) & Grid size & LP revenue & \(1-(1-x)^N\)\\
+\midrule
+2 & \(e^{-2}\) & 41 & 0.25235493 & 0.25235493\\
+3 & \(e^{-3}\) & 15 & 0.14204836 & 0.14204836\\
+4 & \(e^{-4}\) &  9 & 0.07127424 & 0.07127424\\
+2 & 0.5       & 41 & 0.75000000 & 0.75000000\\
+2 & 0.9       & 41 & 0.99000000 & 0.99000000\\
+3 & 0.1166    & 15 & 0.31059856 & 0.31059856\\
+4 & 0.0275    &  9 & 0.10554512 & 0.10554512\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Finite grids and the constant.}
+On a value grid \(0=g_0<\cdots<g_K=1\), monotone allocations admit
+revenue-maximal DSIC payments
+\(t(g_k)=g_k q(g_k)-\sum_{j<k}(g_{j+1}-g_j)q(g_j)\) at fixed
+opponents' bids. The formula sums the adjacent downward incentive
+constraints at equality. Monotonicity then gives all pairwise
+incentive constraints. With feasibility and \eqref{eq:profile} on
+grid profiles this is a linear program minimizing \(\eps\).
+Restricting a continuum mechanism after symmetrization is feasible
+with weakly smaller rents on the grid. Thus the mathematical LP
+optimum is a lower bound on \(\eps_N^*\). Reported floating-point optima
+are subject to solver tolerance.
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds and selected grid optima. The sampled lower bound
+evaluates \(\Phi_N\) on a log grid. Each finite LP uses the indicated
+number of values.}\label{tab:bounds}
+\begin{tabular}{rrrrr}
+\toprule
+\(N\) & \(L_N\) & Sampled \(\Phi_N\) maximum & \(\eps_N\) & Best standard loss\\
+\midrule
+2 & 0.2278394 & 0.9999668 & 1 & 1\\
+3 & 0.06216765 & 0.08940143 & 0.3032653 & \(1/2\)\\
+4 & 0.02016204 & 0.02378229 & 0.1038011 & \(1/3\)\\
+5 & 0.007021823 & 0.007619222 & 0.03677412 & \(1/4\)\\
+10 & \(4.5423\times10^{-5}\) & \(4.5516\times10^{-5}\)
+   & \(2.3212\times10^{-4}\) & \(1/9\)\\
+\midrule
+\multicolumn{2}{l}{Class} & \(N\) & Grid sizes & Grid optima\\
+\midrule
+\multicolumn{2}{l}{Unrestricted} & 2 & 30, 76, 153 & .670310,\ .828482,\ .899459\\
+\multicolumn{2}{l}{Unrestricted} & 3 & 21, 27, 35 & .063136,\ .089298,\ .110292\\
+\multicolumn{2}{l}{Standard} & 3 & 21, 31, 45 & .292016,\ .369143,\ .398157\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:bounds} compares the closed-form bounds, sampled
+equal-revenue witnesses and finite-grid optima. The full and anonymous
+grid formulations agree to six decimals at
+\(N=2\) on a 30-point grid and \(N=3\) on a 13-point grid
+(\(0.670310\) and \(0.040477\)). All unrestricted grid optima tested
+for \(N=2,3,4,5\) lie below \(\eps_N\). The separate program that
+rescales shortfalls near \((1,\ldots,1)\) gives \(0.115677\) for
+\(N=3\) with zero and 34 positive geometric shortfalls of ratio
+\(1.13\). That limiting program is heuristic. A continuum bound would
+require a proof of the passage to the limit.
+
+\paragraph{Reproducing the tables.}
+The supplement contains the numerical programs and their output, including
+\texttt{refinement.py} for Table~\ref{tab:quad}.
+From the scripts directory, run the following commands. The last one
+runs the full, anonymous, standard-only and rescaled linear programs.
+\begin{verbatim}
+python3 verify_mechanism.py && python3 refinement.py
+python3 check_lower.py && python3 bounds_table.py
+python3 lp_evidence.py
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

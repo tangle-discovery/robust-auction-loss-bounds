@@ -1,0 +1,41 @@
+## A. Full (non-symmetrised) grid LP; a relaxation, so each value must be <= the proved upper bound
+N  grid                               |G|   eps_G(N)     proved lower   proved upper   eps_G <= upper?
+2  geometric, 30 points, depth 4       31   0.418423     0.227839       1.000000       yes
+2  mixed, 16+ points, depth 4          30   0.670310     0.227839       1.000000       yes
+3  geometric, 12 points, depth 5       13   0.040477     0.062168       0.303265       yes
+3  mixed, 8+ points, depth 5           16   0.029155     0.062168       0.303265       yes
+4  geometric, 8 points, depth 6         9   0.003440     0.020162       0.103801       yes
+5  geometric, 5 points, depth 6         6   0.000000     0.007022       0.036774       yes
+
+GRID LP CONSISTENT WITH UPPER BOUND
+
+## B. Anonymous grid LP: same value with fewer variables (cross-check against A: N=2 mixed 16, N=3 geo 12)
+N=2 grid=mixed points=16 depth=4.0 |G|=30 eps_G=0.670310 proved_lower=0.227839 proved_upper=1.000000 consistent_with_upper=yes e^N*eps_G=4.9530 time=0.1s
+N=3 grid=geo points=12 depth=5.0 |G|=13 eps_G=0.040477 proved_lower=0.062168 proved_upper=0.303265 consistent_with_upper=yes e^N*eps_G=0.8130 time=0.1s
+
+## C. Anonymous grid LP on finer grids (each value is a numerical lower bound on eps*_N)
+N=2 grid=mixed points=40 depth=6.0 |G|=76 eps_G=0.828482 proved_lower=0.227839 proved_upper=1.000000 consistent_with_upper=yes e^N*eps_G=6.1217 time=1.7s
+N=2 grid=mixed points=80 depth=7.0 |G|=153 eps_G=0.899459 proved_lower=0.227839 proved_upper=1.000000 consistent_with_upper=yes e^N*eps_G=6.6462 time=45.7s
+N=3 grid=mixed points=14 depth=5.0 |G|=27 eps_G=0.056786 proved_lower=0.062168 proved_upper=0.303265 consistent_with_upper=yes e^N*eps_G=1.1406 time=2.0s
+N=3 grid=short points=20 depth=1.25 |G|=21 eps_G=0.063136 proved_lower=0.062168 proved_upper=0.303265 consistent_with_upper=yes e^N*eps_G=1.2681 time=3.1s
+N=3 grid=short points=26 depth=1.18 |G|=27 eps_G=0.089298 proved_lower=0.062168 proved_upper=0.303265 consistent_with_upper=yes e^N*eps_G=1.7936 time=10.2s
+N=3 grid=short points=34 depth=1.13 |G|=35 eps_G=0.110292 proved_lower=0.062168 proved_upper=0.303265 consistent_with_upper=yes e^N*eps_G=2.2153 time=39.5s
+N=4 grid=geo points=16 depth=7.0 |G|=17 eps_G=0.009481 proved_lower=0.020162 proved_upper=0.103801 consistent_with_upper=yes e^N*eps_G=0.5177 time=1.2s
+N=4 grid=short points=16 depth=1.3 |G|=17 eps_G=0.000000 proved_lower=0.020162 proved_upper=0.103801 consistent_with_upper=yes e^N*eps_G=0.0000 time=7.5s
+
+## D. Standard mechanisms only (Proposition 3: values below 1/(N-1), approaching it as the grid refines near 1)
+N=2 STANDARD-ONLY grid=short points=30 depth=1.3 |G|=31 eps_G=0.768441 proved_value_for_standard=1/(N-1)=1.000000 below_it=yes time=0.0s
+N=3 STANDARD-ONLY grid=short points=20 depth=1.25 |G|=21 eps_G=0.292016 proved_value_for_standard=1/(N-1)=0.500000 below_it=yes time=0.2s
+N=3 STANDARD-ONLY grid=short points=30 depth=1.12 |G|=31 eps_G=0.369143 proved_value_for_standard=1/(N-1)=0.500000 below_it=yes time=1.2s
+N=3 STANDARD-ONLY grid=short points=44 depth=1.07 |G|=45 eps_G=0.398157 proved_value_for_standard=1/(N-1)=0.500000 below_it=yes time=5.4s
+N=4 STANDARD-ONLY grid=short points=14 depth=1.25 |G|=15 eps_G=0.116394 proved_value_for_standard=1/(N-1)=0.333333 below_it=yes time=0.4s
+
+## E. Scaling-limit (cone) LP near (1,...,1); heuristic lower bounds; for N=2 the value is 1/ratio -> 1 = eps*_2
+N=2 cone grid: 0 and 30 points with ratio 1.3: eps_cone=0.769230 mechanism eps_N=1.000000 ratio=0.7692 time=0.1s
+N=2 cone grid: 0 and 80 points with ratio 1.1: eps_cone=0.909090 mechanism eps_N=1.000000 ratio=0.9091 time=3.7s
+N=3 cone grid: 0 and 16 points with ratio 1.4: eps_cone=0.018740 mechanism eps_N=0.303265 ratio=0.0618 time=1.1s
+N=3 cone grid: 0 and 20 points with ratio 1.25: eps_cone=0.066692 mechanism eps_N=0.303265 ratio=0.2199 time=1.4s
+N=3 cone grid: 0 and 26 points with ratio 1.18: eps_cone=0.093800 mechanism eps_N=0.303265 ratio=0.3093 time=7.0s
+N=3 cone grid: 0 and 34 points with ratio 1.13: eps_cone=0.115677 mechanism eps_N=0.303265 ratio=0.3814 time=37.6s
+
+END OF LP EVIDENCE

@@ -1,0 +1,38 @@
+N  Lambda_N   eps_N=exp(-Lambda_N)/(N-1)   e^N*eps_N
+ 2   0.00000  1.000000e+00   7.3891
+ 3   0.50000  3.032653e-01   6.0912
+ 4   1.16667  1.038011e-01   5.6673
+ 5   1.91667  3.677412e-02   5.4578
+ 6   2.71667  1.321894e-02   5.3329
+ 7   3.55000  4.787440e-03   5.2501
+ 8   4.40714  1.741422e-03   5.1911
+ 9   5.28214  6.351913e-04   5.1470
+10   6.17103  2.321199e-04   5.1128
+11   7.07103  8.493563e-05   5.0854
+12   7.98012  3.110886e-05   5.0631
+
+CHECK A/B/C N=3: 2160 (profile, realisation, bidder) cases; monotone, one winner, IR ok; largest misreport gain 0.00e+00
+CHECK A/B/C N=4: 2880 (profile, realisation, bidder) cases; monotone, one winner, IR ok; largest misreport gain 0.00e+00
+CHECK A/B/C N=5: 3600 (profile, realisation, bidder) cases; monotone, one winner, IR ok; largest misreport gain 0.00e+00
+CHECK A/B/C N=6: 4320 (profile, realisation, bidder) cases; monotone, one winner, IR ok; largest misreport gain 0.00e+00
+
+CHECK D N=3: 400 profiles; min slack R - (mean - eps(1-mean)) = -3.331e-16; largest loss ratio 3.032653e-01 vs eps_N 3.032653e-01  -> PASS
+CHECK D N=4: 300 profiles; min slack R - (mean - eps(1-mean)) = -6.661e-16; largest loss ratio 1.038011e-01 vs eps_N 1.038011e-01  -> PASS
+CHECK D N=5: 200 profiles; min slack R - (mean - eps(1-mean)) = -4.441e-16; largest loss ratio 3.677412e-02 vs eps_N 3.677412e-02  -> PASS
+CHECK D N=6: 120 profiles; min slack R - (mean - eps(1-mean)) = -4.441e-16; largest loss ratio 1.321894e-02 vs eps_N 1.321894e-02  -> PASS
+CHECK D N=8: 60 profiles; min slack R - (mean - eps(1-mean)) = -4.441e-16; largest loss ratio 1.741422e-03 vs eps_N 1.741422e-03  -> PASS
+
+CHECK E N=3: loss ratio on (1,y,...,y) equals eps_N to 5.2e-13 -> PASS
+CHECK E N=4: loss ratio on (1,y,...,y) equals eps_N to 3.1e-13 -> PASS
+CHECK E N=5: loss ratio on (1,y,...,y) equals eps_N to 1.9e-13 -> PASS
+CHECK E N=6: loss ratio on (1,y,...,y) equals eps_N to 2.5e-13 -> PASS
+CHECK E N=8: loss ratio on (1,y,...,y) equals eps_N to 2.8e-13 -> PASS
+
+CROSS-CHECK N=3: favoured-bidder enumeration vs all N! priority orders, max diff 5.6e-17 -> PASS
+CROSS-CHECK N=4: favoured-bidder enumeration vs all N! priority orders, max diff 4.4e-16 -> PASS
+
+CHECK F N=3: degraded mechanism (second-price) slack -6.558e-02 -> ruler rejects it (as it must)
+CHECK F N=5: degraded mechanism (second-price) slack -8.529e-02 -> ruler rejects it (as it must)
+CHECK F N=8: degraded mechanism (second-price) slack -6.174e-02 -> ruler rejects it (as it must)
+
+ALL CHECKS PASSED

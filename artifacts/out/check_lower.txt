@@ -1,0 +1,10 @@
+ N   x          grid points   LP max revenue   1-(1-x)^N     N*x          LP <= 1-(1-x)^N ?
+ 2   0.135335      41         0.25235493       0.25235493    0.27067057   yes
+ 3   0.049787      15         0.14204836       0.14204836    0.14936121   yes
+ 4   0.018316       9         0.07127424       0.07127424    0.07326256   yes
+ 2   0.500000      41         0.75000000       0.75000000    1.00000000   yes
+ 2   0.900000      41         0.99000000       0.99000000    1.80000000   yes
+ 3   0.116600      15         0.31059856       0.31059856    0.34980000   yes
+ 4   0.027500       9         0.10554512       0.10554512    0.11000000   yes
+ruler test (all mass at 1, N=3): LP max revenue 1.000000 > 1-(1-x)^N = 0.142048: bound correctly fails for a non-equal-revenue law
+LOWER-BOUND STEP CONFIRMED ON GRIDS
