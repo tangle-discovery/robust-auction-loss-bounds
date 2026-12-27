@@ -1,6 +1,6 @@
 # Exponential revenue loss bounds for correlation-robust auctions
 
-For one item and N ≥ 2 bidders, the manuscript bounds the smallest uniform loss coefficient ε by N − 2 ≤ ln(1/ε) < N. Values have the same marginal on [0,1] with mean μ and can be arbitrarily dependent. The revenue guarantee is μ − ε(1 − μ). A priority lottery lets the highest bidder pay a random markup to override the winner. Independent equal-revenue values give the opposite bound, even if the seller knows the marginal. The proof was written and checked by AI agents; no person has reviewed it.
+For one item and N ≥ 2 bidders, the infimum ε* of uniform loss coefficients over dominant-strategy incentive-compatible, ex-post individually rational mechanisms satisfies N − 2 ≤ ln(1/ε*) < N. Values have the same marginal on [0,1] with mean μ and can be arbitrarily dependent. The revenue guarantee is μ − ε(1 − μ). A priority lottery lets the highest bidder pay a random markup to override the winner. Independent equal-revenue values give the opposite bound, even if the seller knows the marginal. The proof was written and checked by AI agents; no person has reviewed it.
 
 ## How to check it
 
